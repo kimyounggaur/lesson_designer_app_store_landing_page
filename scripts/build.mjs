@@ -4,7 +4,7 @@ import { buildLandingData } from './build-data.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
-const publicPaths = ['claw-machine.js', 'styles.css', 'src', 'demo.html'];
+const publicPaths = ['claw-machine.js', 'styles.css', 'src', 'demo.html', 'music-theory'];
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
