@@ -38,7 +38,7 @@ test('제외 목록에 적은 앱은 빠진다', () => {
   assert.equal(data.apps.some((app) => app.id === first), false);
 });
 
-const landingFiles = () => ['claw-machine.js', 'styles.css', ...readdirSync(new URL('src/', root)).map((name) => `src/${name}`)];
+const landingFiles = () => ['claw-machine.js', 'styles.css', ...readdirSync(new URL('src/', root), { withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => `src/${entry.name}`)];
 
 test('부품에는 스토어·외부로 가는 링크가 없다', () => {
   for (const file of landingFiles()) {

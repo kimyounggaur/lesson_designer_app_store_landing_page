@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#263034">
+  <meta name="description" content="음과 화음을 직접 뽑아 재즈화성학을 단계별로 배우는 음악이론 게임">
+  <title>재즈 인형뽑기 · 레슨디자이너 음악이론</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" aria-label="재즈 인형뽑기">
+        <span class="brand-mark" aria-hidden="true">♬</span>
+        <div><p class="brand-label">레슨디자이너 음악이론</p><p class="brand-name">JAZZ CLAW <span>재즈 인형뽑기</span></p></div>
+      </div>
+      <div class="header-actions">
+        <button id="sound-toggle" class="button sound-toggle" type="button" aria-pressed="true">소리 켜짐</button>
+        <button id="reset-progress" class="button text-button" type="button">기록 초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <section id="stage-map" class="stage-map" aria-labelledby="map-title">
+      <div class="map-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">MUSIC THEORY ARCADE</p>
+          <h1 id="map-title">집게로 뽑고,<br><span>화음을 만들어 봐요.</span></h1>
+          <p>음 하나가 만드는 코드부터 재즈의 기본 진행까지. 네 가지 게임을 차례대로 배워요.</p>
+          <div class="hero-actions">
+            <button id="start-button" type="button" class="button primary">학습 시작 <span aria-hidden="true">→</span></button>
+            <button id="resume-button" type="button" class="button secondary" hidden>이어 하기</button>
+          </div>
+        </div>
+        <div class="hero-scene" aria-hidden="true">
+          <div class="hero-machine">
+            <div class="hero-machine-header"><i></i><i></i><i></i><span>JAZZ CLAW</span></div>
+            <div class="hero-window">
+              <span class="hero-rail"></span><span class="hero-claw"></span>
+              <div class="hero-token radius-1">C</div><div class="hero-token radius-2">E</div><div class="hero-token radius-3">G</div><div class="hero-token radius-4">B</div>
+            </div>
+            <div class="hero-machine-base"><span></span><i></i></div>
+          </div>
+          <div class="hero-ticket">Cmaj7 <span> C · E · G · B</span></div>
+        </div>
+      </div>
+      <div class="map-heading"><h2>학습 단계</h2><span class="map-hint">완료한 단계는 다시 연습할 수 있어요.</span></div>
+      <div id="stage-list" class="stage-grid" aria-label="학습 단계 목록"></div>
+      <noscript><p class="notification">게임을 실행하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+      <details class="help-panel"><summary>조작 방법</summary><p>방향 버튼을 눌러 집게를 옮기고 잡기 버튼으로 토큰을 얻으세요. 방향키 또는 W·A·S·D, 스페이스바로도 조작할 수 있어요. 기계를 조작하기 어려울 때는 목록에서 토큰을 직접 선택하세요.</p></details>
+    </section>
+
+    <section id="play-screen" class="play-screen" aria-labelledby="stage-title" hidden>
+      <div class="play-heading">
+        <button id="stage-back" class="button back-button" type="button"><span aria-hidden="true">‹</span> 학습 단계</button>
+        <div class="play-title-wrap"><h1 id="stage-title" tabindex="-1">재즈 코드 인형뽑기</h1><p id="progress-label" class="progress-label">준비 중</p></div>
+      </div>
+      <div class="play-grid">
+        <section class="lesson-card panel" aria-labelledby="prompt">
+          <div class="lesson-top"><span class="lesson-tag">오늘의 미션</span><p id="context" class="context"></p></div>
+          <h2 id="prompt">화음을 완성해 보세요.</h2>
+          <div class="lesson-actions">
+            <button id="listen-target" type="button" class="button audio-button"><span aria-hidden="true">▶</span> 문제 듣기</button>
+            <button id="listen-base" type="button" class="button text-button">기준 듣기</button>
+            <button id="hint-button" class="button hint-button" type="button" aria-controls="hint-text">힌트</button>
+          </div>
+          <p id="hint-text" class="hint" role="status" hidden></p>
+        </section>
+
+        <section class="machine-panel" aria-label="인형뽑기 기계">
+          <div class="cabinet">
+            <div class="cabinet-header"><div class="cabinet-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>JAZZ CLAW</span><span class="cabinet-sign" aria-hidden="true">♪</span></div>
+            <div class="cabinet-window"><canvas id="machine-canvas" width="480" height="420" aria-hidden="true"></canvas></div>
+            <p id="machine-status" class="machine-status">집게를 원하는 토큰으로 옮겨 주세요.</p>
+            <div class="controls" id="controls" aria-label="집게 조작" role="group">
+              <div class="dpad" aria-label="집게 방향 버튼" role="group">
+                <button type="button" class="move-button move-back" data-dir="back" aria-label="위쪽으로 이동"><span aria-hidden="true">↑</span></button>
+                <button type="button" class="move-button move-left" data-dir="left" aria-label="왼쪽으로 이동"><span aria-hidden="true">←</span></button>
+                <button type="button" class="move-button move-right" data-dir="right" aria-label="오른쪽으로 이동"><span aria-hidden="true">→</span></button>
+                <button type="button" class="move-button move-front" data-dir="front" aria-label="아래쪽으로 이동"><span aria-hidden="true">↓</span></button>
+                <span class="dpad-center" aria-hidden="true">●</span>
+              </div>
+              <div class="grab-wrap"><button id="grab-button" class="grab-button" type="button" data-action="grab">잡기<span>SPACE</span></button></div>
+            </div>
+            <button id="list-toggle" class="list-toggle" type="button" aria-expanded="false" aria-controls="token-list">목록에서 토큰 선택 <span aria-hidden="true">⌄</span></button>
+          </div>
+          <div id="token-list" class="token-list panel" aria-label="선택할 수 있는 토큰" hidden></div>
+        </section>
+
+        <section class="rack-panel panel" aria-labelledby="rack-title">
+          <div class="panel-heading"><h2 id="rack-title">나의 조합판</h2><button id="reset-mission" class="button text-button small-button" type="button">다시 놓기</button></div>
+          <div id="slots" class="slots" aria-label="화음과 진행 구성 칸"></div>
+          <div class="rack-actions">
+            <button id="listen-combo" class="button audio-button" type="button"><span aria-hidden="true">▶</span> 내 조합 듣기</button>
+            <button id="next-button" type="button" class="button primary" hidden>다음 문제 <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="feedback" class="feedback" role="status" aria-atomic="true"></p>
+        </section>
+        <details class="help-panel play-help"><summary>조작 안내</summary><p>방향키 또는 W·A·S·D로 움직이고, 스페이스바로 잡아요. 집게를 놓쳤다면 다시 도전하세요. 잡기를 실패해도 학습 답안이 틀린 것으로 처리되지 않아요.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title">
+    <div class="result-heading"><span class="lesson-tag">화음 확인</span><button id="result-close" class="close-button button" type="button" aria-label="결과 닫기">×</button></div>
+    <h2 id="result-title">결과</h2>
+    <p id="result-notes" class="result-notes"></p>
+    <div id="result-keyboard" class="piano-keyboard" aria-label="구성음이 표시된 피아노 건반"></div>
+    <p id="result-explanation" class="result-explanation"></p>
+    <div class="result-audio">
+      <button id="result-base" class="button secondary" type="button"><span aria-hidden="true">▶</span> 기준 듣기</button>
+      <button id="result-listen" class="button audio-button" type="button"><span aria-hidden="true">▶</span> 결과 듣기</button>
+    </div>
+    <div class="result-actions">
+      <button id="result-retry" class="button secondary" type="button">다시 연습</button>
+      <button id="result-next" class="button primary" type="button">다음 문제 <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+  <p id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <script type="module" src="../src/music-theory/app.js"></script>
+</body>
+</html>

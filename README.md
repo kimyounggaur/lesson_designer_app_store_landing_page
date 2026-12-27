@@ -67,3 +67,30 @@ lesson-claw-machine { --lcm-machine-height: calc(min(100svh - 64px - 48px, 820px
 - 테스트: `npm test`
 - 앱 목록 갱신: `npm run sync-catalog -- ../lesson_designer_app_store` (앱스토어 저장소의 `data.json`·`icons/`를 `catalog/`로 복사) 후 빌드
 - 더미에서 앱을 빼려면 `scripts/build-data.mjs`의 `LANDING_EXCLUDED_APP_IDS`에 app_id를 한 줄 추가합니다.
+
+## 독립 음악 교육 게임 · Jazz Claw
+
+빌드 후 정적 서버의 `/music-theory/` 에서 실행합니다. 기존 랜딩용
+`<lesson-claw-machine>`과 앱 카탈로그는 그대로 동작합니다.
+
+- 재즈 코드 → 텐션 → 가이드톤 → 투파이브원 순서의 학습 과정
+- 터치 방향 버튼, 키보드 방향키 또는 WASD, Space로 잡기
+- 토큰 목록을 통한 직접 선택, 무음 학습, 개별 화음 비교 재생
+- 학습 기록은 기기에 별도로 저장되며 앱스토어 선반 기록에 영향을 주지 않습니다.
+
+학습 화면은 기존 월드·집게·입력 엔진을 사용하며, 음악 판정 및 화면은
+`src/music-theory/` 아래에서 관리합니다.
+
+학습 콘텐츠는 25개 미션(필수 23개, 선택 청음 2개)입니다. 현재
+C/F/B♭장조와 C단조 투파이브원을 포함합니다. 다음 조성으로 확대할 때는
+콘텐츠 정의의 음이름 철자와 MIDI 피치, 정답 슬롯을 함께 검증합니다.
+
+검증 방법:
+
+- `npm test` — 기존 랜딩 회귀 및 음악 데이터, 학습 저장, 물리·레이아웃 단위 검증
+- `npm run build` — 랜딩과 학습 앱의 정적 빌드
+- `python3 tests/browser-regression.py` — Playwright 설치 및 Chromium 사용 가능 환경에서 25문제, 단계 잠금, 저장, 7개 뷰포트, 오디오, 랜딩을 검증
+- `python3 tests/browser-physical.py` — 실제 집게 놓침과 뽑기의 학습 이벤트 확인
+
+시스템 Chromium을 사용하는 경우 `CHROMIUM_EXECUTABLE`로 실행 파일 경로를
+줄 수 있습니다.
